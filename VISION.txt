@@ -1,0 +1,166 @@
+GROW — CURRENT VISION
+=====================
+Last updated: 2026-06-15
+Project path: Documents/Unity Projects/Grow
+Engine: Unity 6.3 LTS (6000.3.10f1), URP, New Input System only
+
+--------------------------------------------------------------------------------
+CORE FANTASY
+--------------------------------------------------------------------------------
+You are a plant competing for territory. You direct growth underground (primary)
+and above-ground (secondary). Grow roots to claim nutrients and water, grow
+upward for sunlight, and eventually flower/seed to expand influence. Rival
+plants use real plant strategies: physical crowding, allelopathy, shade
+competition, mycorrhizal networks.
+
+The game should feel like directing a living organism — thoughtful, not reflex-
+based. "I set this up two phases ago and it just worked" moments.
+
+--------------------------------------------------------------------------------
+WHAT MAKES IT UNIQUE
+--------------------------------------------------------------------------------
+- Multi-scale 3D control: overview camera, zoom into plant, separate underground view
+- Direct player control of individual roots in 3D (click tip, set direction, grows over time)
+- Fog-of-war underground: dark soil, reveal only near roots, faint nutrient hints beyond
+- Biology-inspired systems (allelopathy, shade avoidance, flowering under stress)
+- Real-time growth driven by sunlight + water + nutrients (not pure turn-based)
+
+No existing game combines this exact mix.
+
+--------------------------------------------------------------------------------
+CURRENT BUILD TARGET — SUBSOIL (PROTOTYPE V1)
+--------------------------------------------------------------------------------
+Scene name: Subsoil
+Goal: Validate underground root control + exploration feel before adding rivals.
+
+IN SCOPE NOW:
+  [x] One plant, simple 3D scene
+  [x] Dark underground with limited visibility (reveal around roots)
+  [x] Faint nutrient glow before full reveal
+  [x] Click root tip → drag direction → root grows continuously in that direction
+  [x] Change direction by clicking tip again
+  [x] Growth speed driven by Sunlight + Water + Nutrients (generic for now)
+  [x] Resource bars UI
+  [x] Toggle above-ground stem visibility (Tab)
+  [x] Underground camera angle toggle (V)
+  [x] New Input System only (GrowInputActions)
+
+NOT IN SCOPE YET:
+  [ ] Rival plants
+  [ ] Specific nutrient types (toxic, preferred, etc.)
+  [ ] Allelopathy / chemical warfare
+  [ ] Mycorrhizal network risk/reward
+  [ ] Shade competition from rival canopy
+  [ ] Flowering / seeding
+  [ ] Multiple areas / campaign progression
+  [ ] Branching costs (apical dominance limits)
+  [ ] Cooldowns on actions (may add after core feel is validated)
+  [ ] Full open-world multi-plant camera/zoom system
+
+--------------------------------------------------------------------------------
+CORE LOOP (CURRENT)
+--------------------------------------------------------------------------------
+1. Resources passively regenerate: Sunlight, Water, Nutrients
+2. Combined resources determine root growth SPEED (not direction)
+3. Player clicks a root tip and sets growth DIRECTION only
+4. Root extends continuously in that direction in real time
+5. Growing roots reveal nearby soil; nutrients go hint → revealed → collected
+6. Above-ground stem grows passively (simple for now); Tab toggles visibility
+
+--------------------------------------------------------------------------------
+UNDERGROUND VISIBILITY (LOCKED)
+--------------------------------------------------------------------------------
+- Very dark base soil (near black, minimal ambient)
+- Bright warm reveal circle around your root network
+- Nutrients slightly beyond reveal range: very faint pulse/glow (tempt exploration)
+- Rocks / rival roots (later): fully hidden until discovered
+
+--------------------------------------------------------------------------------
+RESOURCES
+--------------------------------------------------------------------------------
+NOW:
+  - Sunlight — passive regen, boosts growth speed
+  - Water — passive regen, boosts growth speed
+  - Nutrients — passive regen + collected from underground nodes
+
+LATER:
+  - Split nutrients into types (preferred, neutral, toxic per plant species)
+  - Sunlight tied to canopy height and rival shade
+  - Water tied to root network reach and soil type
+
+--------------------------------------------------------------------------------
+ABOVE-GROUND (SECONDARY — LATER DEPTH)
+--------------------------------------------------------------------------------
+- Canopy height captures more sunlight
+- Rival shade reduces your sunlight efficiency (shade avoidance)
+- Player can invest in rapid upward growth to escape shade
+- Branching from stem sections with costs (apical dominance simulation)
+- Tab toggle to hide above-ground and focus on roots
+
+--------------------------------------------------------------------------------
+ROOT VS ROOT INTERACTION (LATER)
+--------------------------------------------------------------------------------
+- Physical competition: reinforced roots push back weaker rivals
+- Allelopathy: release inhibitors (walnut/sunflower-style), costs + cooldown
+- Mycorrhizal links: risky temporary connections to share/steal/deliver chemicals
+
+--------------------------------------------------------------------------------
+FLOWERING & SEEDING (LATER)
+--------------------------------------------------------------------------------
+Trigger under biomass + nutrient thresholds + sunlight (competition stress).
+Seeds enable: faster expansion, satellite cores in distant areas, light
+allelopathic pollen effects.
+
+--------------------------------------------------------------------------------
+PROGRESSION & GOALS (LATER)
+--------------------------------------------------------------------------------
+- Multiple areas with different soil, nutrients, rival species
+- Per-area goal: dominance (majority territory, suppress rivals, flower/seed)
+- Unlock harder areas on success
+- Rival archetypes: fast spreader (kudzu), chemical suppressor, tall shade
+  competitor, network builder
+
+--------------------------------------------------------------------------------
+CONTROLS (SUBSOIL)
+--------------------------------------------------------------------------------
+  Left click + drag on root tip — set growth direction
+  Right mouse drag — orbit camera
+  Scroll — zoom
+  V — toggle underground camera focus
+  Tab — show/hide above-ground stem
+
+Input asset: Assets/Input/GrowInputActions.inputactions
+
+--------------------------------------------------------------------------------
+CODE STRUCTURE
+--------------------------------------------------------------------------------
+Assets/Scripts/
+  Core/       GrowthResourceManager, GameBootstrap
+  Input/      GrowInputReader
+  Roots/      RootNetwork, RootSegment, RootPathFollower, RootGrowthController
+  Plant/      PlantCore, StemGrowth, AboveGroundToggle
+  World/      NutrientNode, FogOfWarReveal
+  Camera/     CameraModeController
+  UI/         ResourceBarUI, PrototypeHintsUI
+  Editor/     GrowPrototypeSetup (menu: Grow → Setup Subsoil Scene)
+
+--------------------------------------------------------------------------------
+EXPANSION ORDER (AFTER SUBSOIL FEELS GOOD)
+--------------------------------------------------------------------------------
+1. Direction-change costs / branch creation limits
+2. Specific nutrient types
+3. One basic rival plant (space + nutrient competition)
+4. Above-ground branching with apical dominance costs
+5. Shade system when rivals exist above ground
+6. Flowering / seeding
+7. Multiple areas + campaign progression
+8. Allelopathy, mycorrhizal networks, events (drought, etc.)
+
+--------------------------------------------------------------------------------
+DESIGN PRINCIPLES
+--------------------------------------------------------------------------------
+- Ruthless scope control — one slice at a time
+- Underground roots are the #1 priority until they feel great
+- Player-directed growth with meaningful costs/limits (not fully freeform)
+- Systems grounded in real plant behavior where possible
+- Satisfying visuals: living branching structure, growth juice, discovery tension

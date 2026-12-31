@@ -1,0 +1,30 @@
+<!--
+  Prevents Unity player code-stripping from removing assemblies Grow uses at runtime
+  (Input System, UGUI, URP volumes, and our own scripts).
+  Safe for Mono and IL2CPP builds.
+-->
+<linker>
+  <!-- Game code: keep everything — we construct many types via AddComponent at runtime -->
+  <assembly fullname="Assembly-CSharp" preserve="all" />
+
+  <!-- Input System (Keyboard.current, etc.) -->
+  <assembly fullname="Unity.InputSystem" preserve="all" />
+
+  <!-- UI -->
+  <assembly fullname="UnityEngine.UI" preserve="all" />
+  <assembly fullname="Unity.ugui" preserve="all" />
+
+  <!-- URP + post FX created at runtime -->
+  <assembly fullname="Unity.RenderPipelines.Universal.Runtime" preserve="all" />
+  <assembly fullname="Unity.RenderPipelines.Core.Runtime" preserve="all" />
+
+  <!-- Built-in modules used heavily -->
+  <assembly fullname="UnityEngine.CoreModule" preserve="all" />
+  <assembly fullname="UnityEngine.AudioModule" preserve="all" />
+  <assembly fullname="UnityEngine.ParticleSystemModule" preserve="all" />
+  <assembly fullname="UnityEngine.PhysicsModule" preserve="all" />
+  <assembly fullname="UnityEngine.UIModule" preserve="all" />
+  <assembly fullname="UnityEngine.IMGUIModule" preserve="all" />
+  <assembly fullname="UnityEngine.InputLegacyModule" preserve="all" />
+  <assembly fullname="UnityEngine.AnimationModule" preserve="all" />
+</linker>

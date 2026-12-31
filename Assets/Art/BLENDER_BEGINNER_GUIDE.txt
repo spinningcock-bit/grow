@@ -1,0 +1,86 @@
+GROW — BLENDER BEGINNER GUIDE (you can do this!)
+=================================================
+
+You already have Blender installed. You do NOT need to be an artist.
+Start with the automatic path, then learn manual editing when curious.
+
+
+OPTION A — AUTOMATIC (recommended first)
+--------------------------------------
+1. Open Unity with the Grow project.
+2. Top menu: Grow > Generate Blender Art (automatic)
+3. Wait a few seconds — Unity runs Blender in the background.
+4. Press Play in Unity.
+
+You should see nicer leaf / root / seed / nutrient shapes.
+The cozy neighborhood (house, fence, trees) is built in Unity — Blender is for plant art only.
+No Blender window required.
+
+
+OPTION B — MANUAL IN BLENDER (when you want to customize)
+---------------------------------------------------------
+STEP 1 — Open Blender
+  • Start Blender from the Start menu.
+  • If you see a splash screen, click "General" or "New File".
+  • You'll see a gray cube in the middle — that's normal.
+
+STEP 2 — Learn the 3 essential controls (practice 2 minutes)
+  • MIDDLE-MOUSE drag  = rotate view
+  • SHIFT + MIDDLE-MOUSE drag = pan view
+  • SCROLL WHEEL = zoom
+  • Press NUMPAD 7 (or View menu) for top-down view
+
+STEP 3 — Delete the default cube
+  • LEFT-CLICK the cube (orange outline = selected)
+  • Press X key → click Delete
+
+STEP 4 — Make a simple leaf
+  • Press SHIFT + A → Mesh → Grid
+  • Bottom-left: set Size = 1, X Subdivisions = 4, Y Subdivisions = 6
+  • Press TAB to enter Edit Mode (you'll see orange dots = vertices)
+  • Press S (scale), then X, type 0.28, ENTER  (narrow width)
+  • Press S, then Z, type 0.55, ENTER  (length)
+  • Press TAB to exit Edit Mode
+  • Press R, then X, type 90, ENTER  (lay leaf flat for Unity)
+
+STEP 5 — Export for Unity
+  • File > Export > FBX (.fbx)
+  • Navigate to your Grow project folder:
+      Documents > Unity Projects > Grow > Assets > Resources > GrowArt
+  • Name it: Leaf.fbx  (overwrite if asked)
+  • Click Export FBX
+
+STEP 6 — Back in Unity
+  • Unity auto-imports the file (or click Assets > Refresh)
+  • Press Play — your leaf appears on the plant!
+
+
+WHAT TO MAKE NEXT (same export folder, same steps)
+--------------------------------------------------
+  Leaf.fbx         — curved plant leaf (start here)
+  RootSegment.fbx  — chunky root tube
+  Seed.fbx         — small oval seed
+  Nutrient.fbx     — star/gem collectible
+  Ground.fbx       — garden soil tile
+
+
+EXPORT SETTINGS (leave these as default in Blender 4+/5+)
+----------------------------------------------------------
+  • Scale: 1.0
+  • Apply Scalings: FBX All
+  • Forward: -Z Forward
+  • Up: Y Up
+
+
+STYLE TIPS FOR GROW (cartoony indie)
+------------------------------------
+  • Keep shapes ROUND and SIMPLE — low polygon count is good
+  • Don't worry about colors in Blender — Unity handles materials
+  • Aim for cute organic shapes, not realistic detail
+  • Each asset should fit in roughly a 1x1x1 meter box
+
+
+NEED HELP?
+----------
+Tell the AI assistant which asset you're working on and what step you're stuck on.
+You can also re-run: Grow > Generate Blender Art (automatic) anytime to reset starters.

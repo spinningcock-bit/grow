@@ -1,0 +1,53 @@
+GROW — VISUAL TARGET (concept art pack)
+=======================================
+Last updated: 2026-07-30
+
+Authority: concept samples generated for this project
+  - Surface garden golden-hour soft clay plant
+  - Underground cream roots + mint tips + crystal nutrients
+  - Split-world hero shot (surface + roots)
+
+GOAL
+----
+Premium stylized 3D (soft clay / cozy indie), NOT photoreal.
+Readable, warm, juicy. Surface feels like a backyard garden;
+underground feels like a glowing soil cavern of discovery.
+
+IN-ENGINE PASSES SHIPPED (code)
+-------------------------------
+[x] Runtime URP post-FX (bloom, color grade, vignette, ACES)
+    — surface golden mood / underground glow mood
+[x] Concept palette materials (stem, leaf, root, soil, nutrients)
+[x] Crystal nutrient shapes + stronger point lights + pulse
+[x] Mint-glow root tips with local light + emission pulse
+[x] Warmer day sky / sun; deeper underground fog
+[x] Flower bloom emission boost for surface bloom
+[x] Soft-clay plant/root/tip/nutrient shaders (Assets/Shaders/Grow)
+    Grow/PlantClay, Grow/RootClay, Grow/NutrientCrystal, Grow/RootTipGlow
+[~] Ground stays URP Lit dirt (no green stripe shader)
+[x] Underground: transparent warm brown + richer dirt texture
+[x] Surface mode: hide roots/nutrients + solid black underfill (no play-box void)
+[x] Growth VFX: root dig dust + nutrient collect sparkles
+[~] Organic tapered root meshes — REVERTED (broke direction change / growth)
+[x] Root squiggle surface marks (lighter shade; re-roll with total root length)
+[x] Higher-detail flower blooms (layered petals / species polish)
+[x] Garden set dressing density (plot stones, mulch, path, corner beds, denser grass)
+
+STILL NEEDED FOR FULL CONCEPT PARITY
+------------------------------------
+[ ] Leaf mesh upgrade (hero plant foliage) — partial (attachment/size pass done)
+[ ] Authored textures (replace procedural where it shows)
+[ ] Camera framing presets matching concept composition
+
+HOW TO PREVIEW
+--------------
+1. Open Unity project Grow, open Scenes/Subsoil
+2. Press Play — post-FX + materials apply via GameBootstrap
+3. Toggle Surface / Underground (V or UI) to compare moods
+
+TUNE
+----
+GrowPostFxController — bloom intensity / grade
+GrowStylizedMaterials — palette
+DayNightCycle — sky & fog
+NutrientNode / RootSegment tip — glow strength
